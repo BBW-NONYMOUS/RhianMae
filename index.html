@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhian Mae |  Portfolio</title>
+    <style>
+        :root {
+            --bg: #f5f6fb;
+            --card: #ffffff;
+            --text: #1f2027;
+            --muted: #5b6071;
+            --accent: #4c6ef5;
+            --accent-soft: rgba(76, 110, 245, 0.1);
+            --border: #e0e3f1;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body.dark-theme {
+            --bg: #0d1117;
+            --card: #161b24;
+            --text: #f0f3ff;
+            --muted: #a9b2ce;
+            --accent: #7b9dff;
+            --accent-soft: rgba(123, 157, 255, 0.15);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        header.hero {
+            background: linear-gradient(135deg, #05060a, #242c44);
+            color: #f9fbff;
+            padding: 48px 24px 80px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            border-color: currentColor;
+        }
+
+        .theme-toggle {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: transparent;
+            color: #f9fbff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            text-align: left;
+        }
+
+        .hero-copy {
+            flex: 1 1 0;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            margin-bottom: 16px;
+        }
+
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 640px;
+            margin: 0 0 24px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: #f5f6fb;
+            color: #111;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-portrait {
+            flex: 0 0 320px;
+            max-width: 360px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        main {
+            padding: 0 24px 72px;
+            margin-top: -32px;
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 24px auto;
+            max-width: 1100px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .section-accent {
+            background: var(--accent-soft);
+            border-color: transparent;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .section p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .beliefs-grid,
+        .experience-grid,
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .beliefs-grid .card p {
+            margin: 0;
+        }
+
+        .skills-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .skills-toolbar button {
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        body.dark-theme .skills-toolbar button {
+            background: var(--card);
+        }
+
+        .skills-toolbar button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .skills-toolbar span {
+            font-size: 14px;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            padding: 20px;
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .skill-card h3 {
+            margin-top: 0;
+        }
+
+        .skill-card--hidden {
+            opacity: 0.1;
+            transform: scale(0.97);
+        }
+
+        .timeline {
+            border-left: 3px solid var(--accent);
+            padding-left: 24px;
+        }
+
+        .timeline-item {
+            margin-bottom: 24px;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 4px;
+        }
+
+        .experience-grid .card {
+            border-top: 4px solid var(--accent);
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact a {
+            display: inline-block;
+            margin-top: 16px;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 24px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .section {
+                padding: 28px;
+            }
+
+            .timeline {
+                border: none;
+                padding-left: 0;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 24px;
+            }
+
+            .hero-portrait {
+                width: 280px;
+                height: 290px;
+                border: none;
+                outline: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero-portrait img {
+                border-radius: 70%;
+                outline: none;
+                width: 280px;
+                height: 290px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <nav class="nav">
+            <div class="logo">Rhian Mae</div>
+            <div class="nav-links">
+                <a href="#beliefs">Beliefs</a>
+                <a href="#skills">Skills</a>
+                <a href="#qualifications">Qualifications</a>
+                <a href="#training">Training</a>
+                <a href="#experience">Experience</a>
+            </div>
+            <button class="theme-toggle" type="button">Dark mode</button>
+        </nav>
+        <div class="hero-content">
+            <div class="hero-copy">
+                <h1>RHIAN MAE PASTORES PEÑAFLOR</h1>
+                <a class="hero-cta" href="#contact">Follow Me</a>
+            </div>
+            <div class="hero-portrait">
+                <img src="./download.jpg"
+                    alt="Portrait of Rhian Mae Pastores Peñaflor smiling in a studio" />
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="beliefs" class="section">
+            <h2>Beliefs</h2>
+            <p>I believe that continuous learning and hard work are important in achieving personal and academic goals. 
+                I believe that discipline, responsibility, and perseverance help me become a better student and individual.
+                 Education is a powerful tool that prepares me for future opportunities and success.</p>
+              
+            </div>
+        </section>
+
+        <section id="skills" class="section section-accent">
+            <h2>Skills</h2>
+            <div class="skills-toolbar">
+                <button data-filter="all" class="active" type="button">All</button>
+                <button data-filter="verbal" type="button">Verbal</button>
+                <button data-filter="leadership" type="button">Leadership</button>
+                <button data-filter="strategy" type="button">Strategy</button>
+                <span class="filter-status">Showing all skills</span>
+            </div>
+            <div class="skills-grid">
+                <article class="skill-card" data-category="verbal">
+                    <h3>Communication skills</h3>
+                    <p>Communication skills are essential abilities that enable individuals to effectively exchange
+                         information, ideas, and emotions through speaking, writing, listening, and 
+                        non-verbal cues such as body language and facial expressions.</p>
+                </article>
+                <article class="skill-card" data-category="verbal">
+                    <h3>Time Management</h3>
+                    <p>Time management is the process of planning and organizing how much time you spend on different activities to make the most of your day.</p>
+                </article>
+             
+                <article class="skill-card" data-category="leadership">
+                    <h3>Team Leadership</h3>
+                    <p>Mentor designers and engineers, set rituals, and cultivate creative accountability.</p>
+                </article>
+                <article class="skill-card" data-category="leadership">
+                    <h3>Teamwork and cooperation</h3>
+                    <p>Teamwork and cooperation are essential for achieving common goals in both professional and personal settings,
+                         emphasizing the collective effort of individuals working together toward a shared objective.</p>
+                </article>
+                <article class="skill-card" data-category="strategy">
+                    <h3>Problem-solving skills</h3>
+                    <p>Problem-solving skills encompass the ability to identify, analyze, 
+                        and resolve complex issues effectively, involving a structured approach that includes defining the problem, tracing its root cause, 
+                        generating and evaluating potential solutions, and implementing the most effective one.</p>
+                </article>
+                <article class="skill-card" data-category="strategy">
+                    <h3>Stakeholder Communication</h3>
+                    <p>Guide executive decisions through storytelling, data, and transparent prioritization.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="qualifications" class="section">
+            <h2>Qualifications and Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>College Student - School</h3>
+                    <strong>Sultan Kudarat State University</strong>
+                    <p>I can work independently or as part of a team and adapt to different learning environments</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>BSc, Computer Science</h3>
+                    <strong>Sultan Kudarat State University</strong>
+                    <p>I am a dedicated and responsible student who is capable of following instructions and completing tasks on time</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="training" class="section section-accent">
+            <h2>Training</h2>
+            <div class="training-grid">
+                <article class="card">
+                    <p>I have participated in school-based activities, academic tasks,
+                         and classroom trainings that helped improve my knowledge, skills, and confidence. These trainings enhanced my communication skills,
+                         discipline, and ability to work with others.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2>Experience</h2>
+            <div class="experience-grid">
+                <article class="card">
+                    <p>As a student, I have gained experience through school projects, group activities, 
+                        and academic performance tasks. These experiences helped me develop responsibility, 
+                        teamwork, and time management skills. 
+                        I apply what I learn in class to improve my performance and personal growth.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <h2>Ready to collaborate?</h2>
+            <p>I partner with visionary teams that value clarity and experimentation</p>
+            <a href="https://www.facebook.com/profile.php?id=61577837857696&sk=photos">RM Peñaflor</a>
+        </section>
+    </main>
+
+    <footer>
+        &copy; <span id="year"></span> Rhian Mae Pastores Peñaflor. All rights reserved.
+    </footer>
+
+    <script>
+        const body = document.body;
+        const themeToggle = document.querySelector('.theme-toggle');
+        const filterButtons = document.querySelectorAll('[data-filter]');
+        const skillCards = document.querySelectorAll('.skill-card');
+        const filterStatus = document.querySelector('.filter-status');
+        const yearEl = document.getElementById('year');
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            themeToggle.textContent = body.classList.contains('dark-theme') ? 'Light mode' : 'Dark mode';
+        });
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const filterValue = button.dataset.filter;
+                filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+                skillCards.forEach((card) => {
+                    const matches = filterValue === 'all' || card.dataset.category === filterValue;
+                    card.classList.toggle('skill-card--hidden', !matches);
+                });
+                filterStatus.textContent =
+                    filterValue === 'all'
+                        ? 'Showing all skills'
+                        : `Focusing on ${button.textContent.toLowerCase()} skills`;
+            });
+        });
+
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+    </script>
+</body>
+</html>
